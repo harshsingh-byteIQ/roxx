@@ -1,0 +1,34 @@
+services:
+  app:
+    build:
+      context: .
+    image: probook_be:latest
+    container_name: probook_be_app
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - "5000:5000"
+    networks:
+      - probook_network
+    environment:
+      NODE_ENV: production
+      PORT: 5000
+      MONGODB_URI: ${MONGODB_URI}
+      REDIS_URL: ${REDIS_URL}
+      JWT_SECRET: ${JWT_SECRET}
+      JWT_REFRESH_SECRET: ${JWT_REFRESH_SECRET}
+      ACCESS_TOKEN_EXPIRY: ${ACCESS_TOKEN_EXPIRY}
+      REFRESH_TOKEN_EXPIRY: ${REFRESH_TOKEN_EXPIRY}
+      MSG91_AUTH_KEY: ${MSG91_AUTH_KEY}
+      MSG91_TEMPLATE_ID_FOR_INDIA: ${MSG91_TEMPLATE_ID_FOR_INDIA}
+      MSG91_TEMPLATE_ID_FOR_OTHER_COUNTRIES: ${MSG91_TEMPLATE_ID_FOR_OTHER_COUNTRIES}
+      MSG91_BASE_URL: ${MSG91_BASE_URL}
+      ADMIN_PHONE_NUMBER: ${ADMIN_PHONE_NUMBER}
+      ADMIN_MPIN: ${ADMIN_MPIN}
+      ADMIN_USER_TYPE: ${ADMIN_USER_TYPE}
+      ADMIN_IS_ACTIVE: ${ADMIN_IS_ACTIVE}
+
+networks:
+  probook_network:
+    external: true
